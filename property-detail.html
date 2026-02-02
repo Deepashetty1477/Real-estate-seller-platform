@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --primary: #0d6efd; --dark: #0b2f6a; --light: #ffffff; --radius: 12px; --shadow: 0 6px 20px rgba(0,0,0,0.15); }
+    body { font-family: "Poppins", sans-serif; background: #f8f9fa; color: #333; }
+    .navbar-custom { background: var(--light); box-shadow: var(--shadow); }
+    .property-hero { height: 400px; background: url('https://images.unsplash.com/photo-1560184897-6a3d84b9b6e8') center/cover no-repeat; position: relative; }
+    .property-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); }
+    .property-title { position: absolute; bottom: 20px; left: 20px; color: #fff; font-size: 36px; font-weight: 700; }
+    .card-custom { border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 20px; }
+    .amenities span { background: var(--primary); color: #fff; padding: 5px 10px; border-radius: 20px; margin-right: 5px; display: inline-block; margin-bottom: 5px; font-size: 14px; }
+    .btn-glow { transition: 0.3s; } .btn-glow:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(13,110,253,0.7); }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top"><div class="container-fluid"><a class="navbar-brand fw-bold text-primary" href="#">RealEstatePro</a></div></nav>
+  <section class="property-hero mt-5"><div class="property-overlay"></div><h1 class="property-title">Luxury Apartment - Downtown</h1></section>
+  <div class="container my-5">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="card card-custom p-4 mb-4"><h3 class="mb-3">Luxury Apartment</h3><p>3 BHK, 1800 sqft, located in the heart of downtown. Modern amenities and easy access to public transport.</p><span class="fw-bold text-primary fs-4">$450,000</span></div>
+        <div class="card card-custom p-4 mb-4"><h5>Property Images</h5><div class="row g-2 mt-2"><div class="col-6"><img src="https://images.unsplash.com/photo-1580584126749-0a0d1f209eb9" class="img-fluid rounded"></div><div class="col-6"><img src="https://images.unsplash.com/photo-1572120360610-d971b9c9efc0" class="img-fluid rounded"></div><div class="col-6"><img src="https://images.unsplash.com/photo-1600585154340-be6161f1c0fc" class="img-fluid rounded mt-2"></div><div class="col-6"><img src="https://images.unsplash.com/photo-1590490360184-82f3b2a9f142" class="img-fluid rounded mt-2"></div></div></div>
+        <div class="card card-custom p-4 mb-4"><h5>Amenities</h5><div class="amenities mt-2"><span>Gym</span><span>Swimming Pool</span><span>Parking</span><span>24/7 Security</span><span>Elevator</span></div></div>
+        <div class="card card-custom p-4 mb-4"><h5>Description</h5><p>This luxury apartment features modern design, spacious rooms, and premium finishes. Perfect for families or professionals seeking comfort in the city center.</p></div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card card-custom p-4 mb-4"><h5>Contact Seller</h5>
+          <form id="contactForm"><div class="mb-3"><label>Name</label><input type="text" class="form-control" name="name" required></div><div class="mb-3"><label>Email</label><input type="email" class="form-control" name="email" required></div><div class="mb-3"><label>Message</label><textarea class="form-control" name="message" rows="4"></textarea></div><button type="submit" class="btn btn-primary btn-glow w-100">Send Inquiry</button></form></div>
+        <div class="card card-custom p-4"><h5>Schedule a Visit</h5><p>Pick a convenient date and time to visit this property.</p><input type="date" class="form-control mb-2"><input type="time" class="form-control mb-2"><button class="btn btn-primary btn-glow w-100">Schedule Visit</button></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const cards = document.querySelectorAll('.card-custom');
+    window.addEventListener('scroll', () => { cards.forEach(card => { const rect = card.getBoundingClientRect(); if(rect.top < window.innerHeight - 50) { card.style.transform = 'translateY(0)'; card.style.opacity = '1'; } }); });
+    cards.forEach(card => { card.style.opacity = 0; card.style.transform = 'translateY(50px)'; card.style.transition = 'all 0.8s ease'; });
+    document.getElementById('contactForm').addEventListener('submit', function(e){ e.preventDefault(); alert('Inquiry sent (demo).'); });
+  </script>
+</body>
+</html>

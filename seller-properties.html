@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Properties - Seller</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --primary: #0d6efd; --dark: #0b2f6a; --light: #ffffff; --radius: 12px; --shadow: 0 6px 20px rgba(0,0,0,0.15); }
+    body { font-family: "Poppins", sans-serif; background: #f8f9fa; color: #333; }
+    .navbar-custom { background: var(--light); box-shadow: var(--shadow); }
+    .sidebar { background: var(--dark); min-height: 100vh; color: white; padding-top: 20px; }
+    .sidebar a { color: white; display: block; padding: 12px 20px; text-decoration: none; border-radius: 8px; margin: 5px 10px; transition: 0.3s; }
+    .sidebar a:hover { background: var(--primary); color: white; }
+    .section-title { font-weight: 700; margin-bottom: 20px; }
+    .property-card { border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; transition: 0.3s; }
+    .property-card:hover img { transform: scale(1.05); }
+    .property-card img { width: 100%; height: 150px; object-fit: cover; transition: 0.3s; }
+    .btn-glow { transition: 0.3s; }
+    .btn-glow:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(13,110,253,0.7); }
+    .card { border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top"><div class="container-fluid"><a class="navbar-brand fw-bold text-primary" href="#">RealEstatePro</a><button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="#">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="#">Properties</a></li><li class="nav-item"><a class="nav-link" href="#">Leads</a></li></ul><a href="login.html" class="btn btn-primary ms-3">Logout</a></div></div></nav>
+  <div class="container-fluid" style="margin-top: 70px;"><div class="row">
+    <div class="col-md-2 sidebar"><h5 class="text-center mb-4">Seller Panel</h5><a href="seller-dashboard.html">Dashboard</a><a href="seller-properties.html">Add Property</a><a href="seller-properties.html">My Properties</a><a href="seller-leads.html">Leads</a><a href="seller-visits.html">Visits</a><a href="seller-reports.html">Reports</a></div>
+    <div class="col-md-10 p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4"><h2 class="section-title">My Properties</h2><button class="btn btn-primary btn-glow" data-bs-toggle="modal" data-bs-target="#addPropertyModal">+ Add Property</button></div>
+      <div class="row g-4" id="propertiesContainer"></div>
+    </div>
+  </div></div>
+  <div class="modal fade" id="addPropertyModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content p-4"><div class="modal-header"><h5 class="modal-title">Add New Property</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><form id="propertyForm"><div class="mb-3"><label>Property Title</label><input type="text" class="form-control" required></div><div class="mb-3"><label>Location</label><input type="text" class="form-control" required></div><div class="mb-3"><label>Price</label><input type="number" class="form-control" required></div><div class="mb-3"><label>Image URL</label><input type="text" class="form-control" required></div><button type="submit" class="btn btn-primary btn-glow">Add Property</button></form></div></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let properties = [
+      {title: "Luxury Apartment", location: "Downtown", price: "$450,000", image: "https://images.unsplash.com/photo-1560184897-6a3d84b9b6e8"},
+      {title: "Cozy House", location: "Suburbs", price: "$300,000", image: "https://images.unsplash.com/photo-1580584126749-0a0d1f209eb9"},
+      {title: "Modern Condo", location: "City Center", price: "$400,000", image: "https://images.unsplash.com/photo-1572120360610-d971b9c9efc0"}
+    ];
+    const container = document.getElementById('propertiesContainer');
+    function renderProperties() { container.innerHTML = ''; properties.forEach((prop, index) => { const card = document.createElement('div'); card.className = 'col-md-4'; card.innerHTML = `<div class="property-card"><img src="${prop.image}" alt="Property"><div class="p-3"><h5>${prop.title}</h5><p>${prop.location}</p><span class="text-primary fw-bold">${prop.price}</span><button class="btn btn-danger btn-sm mt-2 btn-glow" onclick="deleteProperty(${index})">Delete</button></div></div>`; container.appendChild(card); }); }
+    function deleteProperty(index) { properties.splice(index, 1); renderProperties(); }
+    document.getElementById('propertyForm').addEventListener('submit', (e) => { e.preventDefault(); const form = e.target; properties.push({ title: form[0].value, location: form[1].value, price: "$" + form[2].value, image: form[3].value }); renderProperties(); form.reset(); bootstrap.Modal.getInstance(document.getElementById('addPropertyModal')).hide(); });
+    renderProperties();
+  </script>
+</body>
+</html>
